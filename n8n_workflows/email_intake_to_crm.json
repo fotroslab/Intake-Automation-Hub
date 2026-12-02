@@ -1,0 +1,197 @@
+{
+ "name": "P01 Email Intake to CRM",
+ "nodes": [
+ {
+ "parameters": {
+ "httpMethod": "POST",
+ "path": "intake",
+ "responseMode": "onReceived",
+ "responseData": "allEntries"
+ },
+ "id": "webhook-node",
+ "name": "Intake Webhook",
+ "type": "n8n-nodes-base.webhook",
+ "typeVersion": 1.1,
+ "position": [250, 300]
+ },
+ {
+ "parameters": {
+ "conditions": {
+ "boolean": [
+ {
+ "value1": "={{ $json[\"channel\"] == \"email\" }}",
+ "value2": true
+ }
+ ]
+ }
+ },
+ "id": "filter-email",
+ "name": "Only Email Channel",
+ "type": "n8n-nodes-base.if",
+ "typeVersion": 1,
+ "position": [500, 200]
+ },
+ {
+ "parameters": {
+ "operation": "classify",
+ "classificationConfidenceThreshold": 0.85,
+ "humanApprovalBelowThreshold": true
+ },
+ "id": "classify-node",
+ "name": "Classify & Extract",
+ "type": "n8n-nodes-base.function",
+ "typeVersion": 1,
+ "position": [750, 100]
+ },
+ {
+ "parameters": {
+ "conditions": {
+ "boolean": [
+ {
+ "value1": "={{ $json[\"requires_human_approval\"] == true }}",
+ "value2": true
+ }
+ ]
+ }
+ },
+ "id": "approval-gate",
+ "name": "Confidence Gate",
+ "type": "n8n-nodes-base.if",
+ "typeVersion": 1,
+ "position": [1000, 100]
+ },
+ {
+ "parameters": {
+ "httpMethod": "POST",
+ "url": "https://example.fotroslab.local/crm/webhook",
+ "jsonParameters": true,
+ "options": {
+ "bodyContentJson": "={{ $json }}"
+ }
+ },
+ "id": "crm-delivery",
+ "name": "Deliver to CRM",
+ "type": "n8n-nodes-base.httpRequest",
+ "typeVersion: 4.1",
+ "position": [1250, 100],
+ "notes": "Simulated CRM webhook delivery target; replace with real endpoint before production use."
+ },
+ {
+ "parameters": {
+ "operation": "deadLetter",
+ "reason": "Below confidence threshold or delivery failure"
+ },
+ "id": "dlq-node",
+ "name": "Dead Letter Queue",
+ "type": "n8n-nodes-base.function",
+ "typeVersion": 1,
+ "position": [1250, 300]
+ },
+ {
+ "parameters": {
+ "operation": "replay",
+ "oneClickReplay": true
+ },
+ "id": "replay-node",
+ "name": "One-Click Replay",
+ "type": "n8n-nodes-base.function",
+ "typeVersion": 1,
+ "position": [1500, 200]
+ }
+ ],
+ "connections": {
+ "Intake Webhook": {
+ "main": [
+ [
+ {
+ "node": "Only Email Channel",
+ "type": "main",
+ "index": 0
+ }
+ ]
+ ]
+ },
+ "Only Email Channel": {
+ "main": [
+ [
+ {
+ "node": "Classify & Extract",
+ "type": "main",
+ "index": 0
+ }
+ ],
+ []
+ ]
+ },
+ "Classify & Extract": {
+ "main": [
+ [
+ {
+ "node": "Confidence Gate",
+ "type": "main",
+ "index": 0
+ }
+ ]
+ ]
+ },
+ "Confidence Gate": {
+ "main": [
+ [
+ {
+ "node": "Deliver to CRM",
+ "type": "main",
+ "index": 0
+ }
+ ],
+ [
+ {
+ "node": "Dead Letter Queue",
+ "type": "main",
+ "index": 0
+ }
+ ]
+ ]
+ },
+ "Deliver to CRM": {
+ "main": [
+ [
+ {
+ "node": "One-Click Replay",
+ "type": "main",
+ "index": 0
+ }
+ ]
+ ]
+ },
+ "Dead Letter Queue": {
+ "main": [
+ [
+ {
+ "node": "One-Click Replay",
+ "type": "main",
+ "index": 0
+ }
+ ]
+ ]
+ }
+ },
+ "active": false,
+ "settings": {},
+ "versionId": "mvp-001",
+ "meta": {
+ "instanceId": "fotros-lab-p01-mvp",
+ "templateCredsSetupCompleted": true
+ },
+ "id": "p01-email-intake-crm",
+ "tags": [
+ {
+ "name": "p01"
+ },
+ {
+ "name": "ai-automation"
+ },
+ {
+ "name": "n8n"
+ }
+ ]
+}

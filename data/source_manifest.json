@@ -1,0 +1,127 @@
+{
+ "accessed_at": "2026-12-02T12:01:19.528380+00:00",
+ "sources": [
+ {
+ "name": "CFPB Consumer Complaint Database",
+ "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+ "api_documentation": "https://cfpb.github.io/api/ccdb/api.html",
+ "license": "CC0 (reported by API metadata)",
+ "usage_note": "CFPB states that published complaint data are freely available; complaints are not a statistical sample and are not verified."
+ },
+ {
+ "name": "UCI Online Retail",
+ "url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+ "doi": "10.24432/C5BW33",
+ "creator": "Daqing Chen",
+ "license": "CC BY 4.0",
+ "usage_note": "Attribution is required; historical 2010–2011 invoices are not live orders."
+ }
+ ],
+ "records": [
+ {
+ "example_id": "cfpb-34336273",
+ "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34336273",
+ "query_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?product=Credit+card&size=2&no_aggs=true&sort=created_date_desc",
+ "license": "CC0",
+ "transformations": [
+ "Selected public structured fields only; no consumer narrative requested.",
+ "Joined issue and sub-issue as the replay text.",
+ "Omitted state, ZIP code, and other fields not needed by the workflow."
+ ]
+ },
+ {
+ "example_id": "cfpb-34334930",
+ "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34334930",
+ "query_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?product=Credit+card&size=2&no_aggs=true&sort=created_date_desc",
+ "license": "CC0",
+ "transformations": [
+ "Selected public structured fields only; no consumer narrative requested.",
+ "Joined issue and sub-issue as the replay text.",
+ "Omitted state, ZIP code, and other fields not needed by the workflow."
+ ]
+ },
+ {
+ "example_id": "cfpb-34340702",
+ "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34340702",
+ "query_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?product=Debt+collection&size=2&no_aggs=true&sort=created_date_desc",
+ "license": "CC0",
+ "transformations": [
+ "Selected public structured fields only; no consumer narrative requested.",
+ "Joined issue and sub-issue as the replay text.",
+ "Omitted state, ZIP code, and other fields not needed by the workflow."
+ ]
+ },
+ {
+ "example_id": "cfpb-34338764",
+ "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34338764",
+ "query_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?product=Debt+collection&size=2&no_aggs=true&sort=created_date_desc",
+ "license": "CC0",
+ "transformations": [
+ "Selected public structured fields only; no consumer narrative requested.",
+ "Joined issue and sub-issue as the replay text.",
+ "Omitted state, ZIP code, and other fields not needed by the workflow."
+ ]
+ },
+ {
+ "example_id": "cfpb-34309566",
+ "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34309566",
+ "query_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?product=Mortgage&size=2&no_aggs=true&sort=created_date_desc",
+ "license": "CC0",
+ "transformations": [
+ "Selected public structured fields only; no consumer narrative requested.",
+ "Joined issue and sub-issue as the replay text.",
+ "Omitted state, ZIP code, and other fields not needed by the workflow."
+ ]
+ },
+ {
+ "example_id": "cfpb-34288622",
+ "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34288622",
+ "query_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?product=Mortgage&size=2&no_aggs=true&sort=created_date_desc",
+ "license": "CC0",
+ "transformations": [
+ "Selected public structured fields only; no consumer narrative requested.",
+ "Joined issue and sub-issue as the replay text.",
+ "Omitted state, ZIP code, and other fields not needed by the workflow."
+ ]
+ },
+ {
+ "example_id": "uci-536366",
+ "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+ "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+ "doi": "10.24432/C5BW33",
+ "license": "CC BY 4.0",
+ "creator": "Daqing Chen",
+ "transformations": [
+ "Selected invoice 536366 using the deterministic complete_order rule.",
+ "Grouped original line items without changing quantities or prices.",
+ "Computed the displayed total as quantity × unit price and rounded to two decimals."
+ ]
+ },
+ {
+ "example_id": "uci-c536379",
+ "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+ "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+ "doi": "10.24432/C5BW33",
+ "license": "CC BY 4.0",
+ "creator": "Daqing Chen",
+ "transformations": [
+ "Selected invoice C536379 using the deterministic cancellation rule.",
+ "Grouped original line items without changing quantities or prices.",
+ "Computed the displayed total as quantity × unit price and rounded to two decimals."
+ ]
+ },
+ {
+ "example_id": "uci-536555",
+ "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+ "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+ "doi": "10.24432/C5BW33",
+ "license": "CC BY 4.0",
+ "creator": "Daqing Chen",
+ "transformations": [
+ "Selected invoice 536555 using the deterministic missing_customer rule.",
+ "Grouped original line items without changing quantities or prices.",
+ "Computed the displayed total as quantity × unit price and rounded to two decimals."
+ ]
+ }
+ ]
+}

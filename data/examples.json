@@ -1,0 +1,279 @@
+{
+ "schema_version": "1.0",
+ "description": "Small real-record replay set. Records are not live customer traffic and are not an accuracy benchmark.",
+ "examples": [
+ {
+ "id": "cfpb-34336273",
+ "channel": "email",
+ "adapter": "cfpb_email_replay",
+ "external_id": "34336273",
+ "received_at": "2026-12-01T21:51:12.000Z",
+ "subject": "Consumer report: Problem with a purchase shown on your statement",
+ "text": "Problem with a purchase shown on your statement. Credit card company isn't resolving a dispute about a purchase on your statement.",
+ "metadata": {
+ "product": "Credit card",
+ "sub_product": "General-purpose credit card or charge card",
+ "issue": "Problem with a purchase shown on your statement",
+ "sub_issue": "Credit card company isn't resolving a dispute about a purchase on your statement",
+ "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+ "company_response": "In progress",
+ "submitted_via": "Postal mail",
+ "source_record_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34336273"
+ },
+ "source": {
+ "name": "CFPB Consumer Complaint Database",
+ "record_id": "34336273",
+ "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34336273",
+ "license": "CC0",
+ "note": "Public metadata replayed through a support-channel adapter; not an original email or support ticket."
+ }
+ },
+ {
+ "id": "cfpb-34334930",
+ "channel": "ticket",
+ "adapter": "cfpb_ticket_replay",
+ "external_id": "34334930",
+ "received_at": "2026-12-01T21:39:09.000Z",
+ "subject": "Consumer report: Problem with a purchase shown on your statement",
+ "text": "Problem with a purchase shown on your statement. Card was charged for something you did not purchase with the card.",
+ "metadata": {
+ "product": "Credit card",
+ "sub_product": "General-purpose credit card or charge card",
+ "issue": "Problem with a purchase shown on your statement",
+ "sub_issue": "Card was charged for something you did not purchase with the card",
+ "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+ "company_response": "In progress",
+ "submitted_via": "Web",
+ "source_record_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34334930"
+ },
+ "source": {
+ "name": "CFPB Consumer Complaint Database",
+ "record_id": "34334930",
+ "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34334930",
+ "license": "CC0",
+ "note": "Public metadata replayed through a support-channel adapter; not an original email or support ticket."
+ }
+ },
+ {
+ "id": "cfpb-34340702",
+ "channel": "ticket",
+ "adapter": "cfpb_ticket_replay",
+ "external_id": "34340702",
+ "received_at": "2026-12-01T22:45:08.000Z",
+ "subject": "Consumer report: Threatened to contact someone or share information improperly",
+ "text": "Threatened to contact someone or share information improperly. Talked to a third-party about your debt.",
+ "metadata": {
+ "product": "Debt collection",
+ "sub_product": "I do not know",
+ "issue": "Threatened to contact someone or share information improperly",
+ "sub_issue": "Talked to a third-party about your debt",
+ "company": "Central Portfolio Control Inc.",
+ "company_response": "Closed with explanation",
+ "submitted_via": "Web",
+ "source_record_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34340702"
+ },
+ "source": {
+ "name": "CFPB Consumer Complaint Database",
+ "record_id": "34340702",
+ "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34340702",
+ "license": "CC0",
+ "note": "Public metadata replayed through a support-channel adapter; not an original email or support ticket."
+ }
+ },
+ {
+ "id": "cfpb-34338764",
+ "channel": "ticket",
+ "adapter": "cfpb_ticket_replay",
+ "external_id": "34338764",
+ "received_at": "2026-12-01T22:01:09.000Z",
+ "subject": "Consumer report: Attempts to collect debt not owed",
+ "text": "Attempts to collect debt not owed. Debt is not yours.",
+ "metadata": {
+ "product": "Debt collection",
+ "sub_product": "Telecommunications debt",
+ "issue": "Attempts to collect debt not owed",
+ "sub_issue": "Debt is not yours",
+ "company": "Kriya Capital, LLC",
+ "company_response": "In progress",
+ "submitted_via": "Web",
+ "source_record_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34338764"
+ },
+ "source": {
+ "name": "CFPB Consumer Complaint Database",
+ "record_id": "34338764",
+ "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34338764",
+ "license": "CC0",
+ "note": "Public metadata replayed through a support-channel adapter; not an original email or support ticket."
+ }
+ },
+ {
+ "id": "cfpb-34309566",
+ "channel": "ticket",
+ "adapter": "cfpb_ticket_replay",
+ "external_id": "34309566",
+ "received_at": "2026-12-01T16:23:17.000Z",
+ "subject": "Consumer report: Trouble during payment process",
+ "text": "Trouble during payment process. Trying to communicate with the company to fix an issue while managing or servicing your loan.",
+ "metadata": {
+ "product": "Mortgage",
+ "sub_product": "Conventional home mortgage",
+ "issue": "Trouble during payment process",
+ "sub_issue": "Trying to communicate with the company to fix an issue while managing or servicing your loan",
+ "company": "PNC Bank N.A.",
+ "company_response": "In progress",
+ "submitted_via": "Web",
+ "source_record_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34309566"
+ },
+ "source": {
+ "name": "CFPB Consumer Complaint Database",
+ "record_id": "34309566",
+ "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34309566",
+ "license": "CC0",
+ "note": "Public metadata replayed through a support-channel adapter; not an original email or support ticket."
+ }
+ },
+ {
+ "id": "cfpb-34288622",
+ "channel": "ticket",
+ "adapter": "cfpb_ticket_replay",
+ "external_id": "34288622",
+ "received_at": "2026-12-01T11:03:39.000Z",
+ "subject": "Consumer report: Struggling to pay mortgage",
+ "text": "Struggling to pay mortgage. Trying to communicate with the company to fix an issue related to modification, forbearance, short sale, deed-in-lieu, bankruptcy, or foreclosure.",
+ "metadata": {
+ "product": "Mortgage",
+ "sub_product": "Conventional home mortgage",
+ "issue": "Struggling to pay mortgage",
+ "sub_issue": "Trying to communicate with the company to fix an issue related to modification, forbearance, short sale, deed-in-lieu, bankruptcy, or foreclosure",
+ "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+ "company_response": "Closed with explanation",
+ "submitted_via": "Web",
+ "source_record_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34288622"
+ },
+ "source": {
+ "name": "CFPB Consumer Complaint Database",
+ "record_id": "34288622",
+ "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/34288622",
+ "license": "CC0",
+ "note": "Public metadata replayed through a support-channel adapter; not an original email or support ticket."
+ }
+ },
+ {
+ "id": "uci-536366",
+ "channel": "order",
+ "adapter": "uci_order_replay",
+ "external_id": "536366",
+ "received_at": "2010-12-01T08:28:00",
+ "subject": "Invoice 536366 (complete order)",
+ "text": "Order invoice 536366 with 2 line items; net merchandise value GBP 22.20.",
+ "metadata": {
+ "invoice_no": "536366",
+ "invoice_date": "2010-12-01T08:28:00",
+ "customer_id": "17850",
+ "country": "United Kingdom",
+ "currency": "GBP",
+ "items": [
+ {
+ "sku": "22633",
+ "description": "HAND WARMER UNION JACK",
+ "quantity": 6,
+ "unit_price_gbp": 1.85
+ },
+ {
+ "sku": "22632",
+ "description": "HAND WARMER RED POLKA DOT",
+ "quantity": 6,
+ "unit_price_gbp": 1.85
+ }
+ ],
+ "order_total_gbp": 22.2,
+ "is_cancellation": false,
+ "scenario": "complete_order"
+ },
+ "source": {
+ "name": "UCI Machine Learning Repository — Online Retail",
+ "record_id": "536366",
+ "url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+ "doi": "10.24432/C5BW33",
+ "license": "CC BY 4.0",
+ "note": "Historical invoice rows replayed through the order adapter; not a live order."
+ }
+ },
+ {
+ "id": "uci-c536379",
+ "channel": "order",
+ "adapter": "uci_order_replay",
+ "external_id": "C536379",
+ "received_at": "2010-12-01T09:41:00",
+ "subject": "Invoice C536379 (cancellation)",
+ "text": "Order invoice C536379 with 1 line items; net merchandise value GBP -27.50.",
+ "metadata": {
+ "invoice_no": "C536379",
+ "invoice_date": "2010-12-01T09:41:00",
+ "customer_id": "14527",
+ "country": "United Kingdom",
+ "currency": "GBP",
+ "items": [
+ {
+ "sku": "D",
+ "description": "Discount",
+ "quantity": -1,
+ "unit_price_gbp": 27.5
+ }
+ ],
+ "order_total_gbp": -27.5,
+ "is_cancellation": true,
+ "scenario": "cancellation"
+ },
+ "source": {
+ "name": "UCI Machine Learning Repository — Online Retail",
+ "record_id": "C536379",
+ "url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+ "doi": "10.24432/C5BW33",
+ "license": "CC BY 4.0",
+ "note": "Historical invoice rows replayed through the order adapter; not a live order."
+ }
+ },
+ {
+ "id": "uci-536555",
+ "channel": "order",
+ "adapter": "uci_order_replay",
+ "external_id": "536555",
+ "received_at": "2010-12-01T14:37:00",
+ "subject": "Invoice 536555 (missing customer)",
+ "text": "Order invoice 536555 with 2 line items; net merchandise value GBP 2.97.",
+ "metadata": {
+ "invoice_no": "536555",
+ "invoice_date": "2010-12-01T14:37:00",
+ "customer_id": null,
+ "country": "United Kingdom",
+ "currency": "GBP",
+ "items": [
+ {
+ "sku": "20697",
+ "description": "LITTLE GREEN MONSTER SOFT TOY",
+ "quantity": 1,
+ "unit_price_gbp": 2.55
+ },
+ {
+ "sku": "22716",
+ "description": "CARD CIRCUS PARADE",
+ "quantity": 1,
+ "unit_price_gbp": 0.42
+ }
+ ],
+ "order_total_gbp": 2.97,
+ "is_cancellation": false,
+ "scenario": "missing_customer"
+ },
+ "source": {
+ "name": "UCI Machine Learning Repository — Online Retail",
+ "record_id": "536555",
+ "url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+ "doi": "10.24432/C5BW33",
+ "license": "CC BY 4.0",
+ "note": "Historical invoice rows replayed through the order adapter; not a live order."
+ }
+ }
+ ]
+}

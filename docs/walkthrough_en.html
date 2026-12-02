@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>P01 — Enterprise AI Workflow & Multi-Channel Automation Hub — Client Walkthrough</title>
+<style>
+ @page {
+ size: A4;
+ margin: 22mm 18mm 20mm 18mm;
+ @top-left { content: "fotros lab · P01 Client Walkthrough"; font-family: "DejaVu Sans", sans-serif; font-size: 8pt; color: #64748b; }
+ @top-right { content: "Page " counter(page) " of " counter(pages); font-family: "DejaVu Sans", sans-serif; font-size: 8pt; color: #64748b; }
+ @bottom-left { content: "Public — English only"; font-family: "DejaVu Sans", sans-serif; font-size: 8pt; color: #64748b; }
+ @bottom-right { content: "Bounded MVP · simulated integrations"; font-family: "DejaVu Sans", sans-serif; font-size: 8pt; color: #64748b; }
+ }
+ @page :first { @top-left { content: none; } @top-right { content: none; } }
+ * { box-sizing: border-box; }
+ body { font-family: "Dejavu Sans", "DejaVu Sans", sans-serif; font-size: 10.5pt; color: #0f172a; line-height: 1.55; margin: 0; }
+ h1, h2, h3 { color: #0f172a; margin: 0 0 8px 0; }
+ h1 { font-size: 26pt; }
+ h2 { font-size: 15pt; border-bottom: 2px solid #2dd4bf; padding-bottom: 4px; margin-top: 24px; }
+ h3 { font-size: 11.5pt; color: #1e293b; margin: 16px 0 6px 0; }
+ p { margin: 0 0 10px 0; }
+ .cover { text-align: left; padding-top: 40mm; }
+ .cover .brand { font-size: 13pt; color: #2dd4bf; font-weight: bold; letter-spacing: 2px; }
+ .cover h1 { font-size: 30pt; line-height: 1.2; margin: 10px 0 6px 0; }
+ .cover .sub { font-size: 12pt; color: #475569; margin: 0 0 26px 0; }
+ .cover .tag { display: inline-block; background: #0f172a; color: #2dd4bf; padding: 6px 14px; border-radius: 8px; font-size: 10pt; margin-right: 8px; }
+ .kpi-row { display: flex; gap: 12px; margin: 18px 0; flex-wrap: wrap; }
+ .kpi { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; min-width: 150px; background: #f8fafc; }
+ .kpi .v { font-size: 20pt; font-weight: bold; color: #0f172a; display: block; }
+ .kpi .l { font-size: 8pt; color: #64748b; display: block; margin-top: 2px; }
+ .note { background: #fef3c7; border: 1px solid #d97706; border-radius: 8px; padding: 12px 16px; margin: 14px 0; font-size: 9.5pt; }
+ .note b { color: #92400e; }
+ img { max-width: 100%; height: auto; display: block; margin: 10px 0; border: 1px solid #e2e8f0; border-radius: 8px; }
+ .figwrap { margin: 16px 0; page-break-inside: avoid; }
+ .figwrap img { max-width: 70%; margin: 0 auto; }
+ .caption { font-size: 8.5pt; color: #64748b; margin: 4px 0 14px 0; text-align: left; }
+ table { border-collapse: collapse; width: 100%; margin: 10px 0 14px 0; font-size: 9pt; }
+ th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+ th { background: #f1f5f9; color: #0f172a; font-size: 8.5pt; }
+ ul { margin: 6px 0 10px 0; padding-left: 20px; }
+ li { margin-bottom: 4px; }
+ .two-col { display: flex; gap: 16px; }
+ .two-col > div { flex: 1; }
+ .pagebreak { page-break-before: always; }
+ .avoid { page-break-inside: avoid; }
+ .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #f1f5f9; padding: 2px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+ <div class="brand">fotros lab &middot; Public portfolio case study</div>
+ <h1>P01 &#8212; Enterprise AI Workflow<br>&amp; Multi-Channel Automation Hub</h1>
+ <p class="sub">Client walkthrough (English) &middot; Bounded MVP &middot; All integrations simulated unless noted</p>
+ <span class="tag">AI Automation</span><span class="tag">n8n</span><span class="tag">AI Agents</span><span class="tag">Business Analysis</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span>
+ <div class="kpi-row">
+ <div class="kpi"><span class="v">7 / 7</span><span class="l">acceptance tests passing</span></div>
+ <div class="kpi"><span class="v">0.85</span><span class="l">confidence threshold (auto-approve &ge;, human approval &lt;)</span></div>
+ <div class="kpi"><span class="v">3</span><span class="l">intake channels: email / ticket / order</span></div>
+ <div class="kpi"><span class="v">sim.</span><span class="l">CRM / webhook delivery (labeled)</span></div>
+ </div>
+ <div class="note"><b>Honest boundary.</b> This is a bounded portfolio MVP, not a production system. The classifier is rule-based (simulated); email, ticket, order, and CRM integrations are simulated adapters replaying real public records. No live customer data is used.</div>
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ============ PROBLEM ============ -->
+<h2>1. Problem and intended user</h2>
+<p><strong>Problem.</strong> Teams handling inbound messages (email, support tickets, orders) commonly use fragile automation: no idempotency key (duplicate processing), no retry or dead-letter queue (lost failures), no per-stage cost or SLA visibility, and no human-in-the-loop gate so low-confidence classifications are acted on automatically.</p>
+<p><strong>Intended user / decision.</strong> Operations and integration owners who need a demonstrable, auditable intake pipeline: classify inbound messages, extract structured fields, hold low-confidence items for human review, and deliver to CRM &#8212; with a complete audit trail.</p>
+<div class="figwrap avoid">
+ <img src="evidence/05_problem.png" alt="Problem statement cards">
+ <p class="caption">Figure 1 &#8212; Problem statement: fragile intake, no cost/SLA visibility, no human-in-the-loop. Real project output.</p>
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ============ DATA ============ -->
+<h2>2. Source and permitted data</h2>
+<p>Demonstration records are real, appropriately licensed public records &#8212; not synthetic, not live customer traffic. They are replayed through channel adapters.</p>
+<table>
+ <tr><th>Source</th><th>Records</th><th>License</th><th>Role</th></tr>
+ <tr><td>CFPB Consumer Complaint Database</td><td>6</td><td>CC0</td><td>Email / ticket replay</td></tr>
+ <tr><td>UCI Online Retail (Daqing Chen)</td><td>3</td><td>CC BY 4.0</td><td>Order replay</td></tr>
+</table>
+<p class="caption">Table 1 &#8212; Data sources. Full provenance and transformations: <span class="mono">DATA_CARD.md</span> and <span class="mono">data/source_manifest.json</span>.</p>
+<p>CFPB notes published complaints are freely available but are not a statistical sample and are not verified. UCI invoices are historical (2010&#8211;2011), not live orders. No consumer narrative text was requested or stored.</p>
+
+<div class="pagebreak"></div>
+
+<!-- ============ METHOD ============ -->
+<h2>3. Method and tools</h2>
+<h3>Pipeline</h3>
+<ol>
+ <li><strong>Intake:</strong> message received on email/ticket/order channel; idempotency key checked first &#8212; a duplicate key returns the cached run.</li>
+ <li><strong>Classify + extract:</strong> a rule-based (simulated) classifier assigns category + confidence; an extractor pulls structured fields.</li>
+ <li><strong>Confidence gate:</strong> score &ge; 0.85 auto-approves and delivers; score &lt; 0.85 holds for human approval before delivery.</li>
+ <li><strong>Delivery:</strong> approved runs go to a simulated CRM webhook with retries; failures move to a dead-letter queue with one-click replay.</li>
+ <li><strong>Audit + telemetry:</strong> every event logged to immutable CSV/JSON audit logs; per-stage latency, token cost, and SLA flags recorded.</li>
+</ol>
+<h3>Tools</h3>
+<table>
+ <tr><th>Tool</th><th>Role</th><th>Status</th></tr>
+ <tr><td>FastAPI</td><td>Backend API: /intake, /approve, /replay, /runs, /dlq, /telemetry</td><td>Implemented, tested</td></tr>
+ <tr><td>Streamlit</td><td>Control Tower UI (dashboard, intake simulator, approval queue, DLQ replay, audit, telemetry)</td><td>Implemented</td></tr>
+ <tr><td>n8n</td><td>Directly importable workflows: <span class="mono">n8n_workflows/*.json</span></td><td>Delivered (JSON)</td></tr>
+ <tr><td>Pydantic</td><td>Schemas + classification/extraction structures</td><td>Implemented</td></tr>
+ <tr><td>pytest</td><td>Executable acceptance tests</td><td>7 / 7 passing</td></tr>
+</table>
+<p class="caption">Table 2 &#8212; Toolchain. Public code is English; no Persian in public artifacts.</p>
+
+<div class="pagebreak"></div>
+
+<!-- ============ ARCHITECTURE ============ -->
+<h2>4. Workflow / architecture</h2>
+<p>The architecture below is the custom SVG diagram shipped with the project.</p>
+<div class="figwrap avoid">
+ <img src="assets/architecture.svg" alt="P01 architecture diagram">
+ <p class="caption">Figure 2 &#8212; Custom SVG architecture diagram: intake &#8594; FastAPI backend &#8594; classify/extract &#8594; confidence gate &#8594; approval queue / CRM delivery &#8594; DLQ replay &#8594; audit + telemetry.</p>
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ============ OUTPUT ============ -->
+<h2>5. Actual output</h2>
+<p>Genuine outputs from this project (not stock or AI scenes):</p>
+<div class="two-col avoid">
+ <div>
+ <img src="evidence/02_pipeline.png" alt="Pipeline diagram">
+ <p class="caption">Figure 3 &#8212; Pipeline flow (real project output).</p>
+ </div>
+ <div>
+ <img src="evidence/04_results.png" alt="Results cards">
+ <p class="caption">Figure 4 &#8212; Outcome cards (real project output).</p>
+ </div>
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ============ RESULTS ============ -->
+<h2>6. Evaluated results</h2>
+<p>Results below are measured from executed MVP runs &#8212; no fabricated metrics.</p>
+<div class="figwrap avoid">
+ <img src="evidence/01_chart.png" alt="Latency vs SLA chart">
+ <p class="caption">Figure 5 &#8212; Per-stage measured latency vs SLA targets. Token cost is a simulation estimate, not a provider bill.</p>
+</div>
+<table>
+ <tr><th>Measure</th><th>Value</th><th>Basis</th></tr>
+ <tr><td>Acceptance tests passing</td><td>7 / 7</td><td><span class="mono">tests/test_p01_acceptance.py</span></td></tr>
+ <tr><td>Confidence threshold</td><td>0.85</td><td><span class="mono">src/fotros_hub/main.py</span></td></tr>
+ <tr><td>Intake channels</td><td>3</td><td>email, ticket, order</td></tr>
+ <tr><td>CRM delivery</td><td>simulated</td><td><span class="mono">sim://crm.webhook/inbox</span>, labeled</td></tr>
+ <tr><td>Classification</td><td>rule-based (simulated)</td><td>no trained model, no accuracy claims</td></tr>
+</table>
+<p class="caption">Table 3 &#8212; Evaluated results. Every number traces to an artifact.</p>
+
+<div class="pagebreak"></div>
+
+<!-- ============ TERMINAL ============ -->
+<h2>7. Terminal evidence</h2>
+<p>Real terminal output from an isolated pytest run of the acceptance suite.</p>
+<div class="figwrap avoid">
+ <img src="evidence/03_terminal.png" alt="Terminal test output">
+ <p class="caption">Figure 6 &#8212; Terminal evidence: 7 passed, 0 failed, from a real isolated run.</p>
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ============ LIMITATIONS ============ -->
+<h2>8. Limitations</h2>
+<ul>
+ <li>No trained model &#8212; classifier is rule-based; no accuracy, precision, or recall claims.</li>
+ <li>No live integrations &#8212; email, ticket, order, CRM are simulated adapters.</li>
+ <li>In-process state only &#8212; restarting the server resets runs, DLQ, telemetry.</li>
+ <li>No authentication/authorization; single-tenant MVP.</li>
+ <li>Token cost is a simulation estimate, not a real provider bill.</li>
+ <li>Public deployment is not part of completion without separate owner authorization.</li>
+</ul>
+<div class="note"><b>Supported use.</b> Portfolio demonstration, client walkthrough, and local inspection. Not production-ready, not enterprise-certified, not a live system.</div>
+
+<div class="pagebreak"></div>
+
+<!-- ============ REPRO ============ -->
+<h2>9. Reproducibility and access</h2>
+<ul>
+ <li><strong>Run backend:</strong> <span class="mono">pip install -r requirements.txt</span> then <span class="mono">python -m uvicorn src.fotros_hub.main:app --reload</span></li>
+ <li><strong>Run Control Tower:</strong> <span class="mono">streamlit run app/control_tower.py</span> (points at <span class="mono">http://localhost:8000</span>)</li>
+ <li><strong>Run tests:</strong> <span class="mono">python -m pytest tests/test_p01_acceptance.py -v</span></li>
+ <li><strong>n8n workflows:</strong> import <span class="mono">n8n_workflows/*.json</span> directly into n8n.</li>
+ <li><strong>Audit logs:</strong> generated at runtime under <span class="mono">data/audit/</span> (<span class="mono">audit.jsonl</span>, <span class="mono">audit.csv</span>).</li>
+</ul>
+<p class="small">Public site is static (GitHub Pages /docs) &#8212; it does not run Python, Streamlit, or a live API. Private owner material (Persian walkthrough, marketplace packages, guides) is kept under <span class="mono">Client handoff/</span> and is not part of this public document.</p>
+
+</body>
+</html>

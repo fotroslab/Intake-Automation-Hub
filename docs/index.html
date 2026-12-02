@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P01 — Enterprise AI Workflow &amp; Multi-Channel Automation Hub | fotros lab</title>
+<meta name="description" content="Portfolio case study: AI automation, n8n, AI agents, business analysis, FastAPI, Streamlit. Bounded MVP with confidence gate, idempotency, DLQ replay, audit logs, and telemetry.">
+<style>
+ :root{
+ --slate:#0f172a; --charcoal:#1e293b; --teal:#2dd4bf; --amber:#f59e0b;
+ --muted:#64748b; --line:#e2e8f0; --bg:#ffffff; --text:#0f172a;
+ }
+ *{box-sizing:border-box}
+ html{scroll-behavior:smooth}
+ body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);line-height:1.6;background:var(--bg)}
+ a{color:var(--teal);text-decoration:none}
+ a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+ .container{max-width:1100px;margin:0 auto;padding:0 20px}
+ header{background:var(--slate);color:#fff;padding:32px 0}
+ header h1{margin:0 0 8px;font-size:2rem;letter-spacing:-0.02em}
+ header p{color:#cbd5e1;margin:0;font-size:1rem}
+ nav{background:var(--charcoal);border-bottom:1px solid var(--line)}
+ nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0}
+ nav li{flex:1;min-width:140px}
+ nav a{display:block;padding:14px 12px;color:#cbd5e1;font-size:0.9rem;border-right:1px solid #334155;text-align:center}
+ nav a:hover,nav a:focus{color:#fff;background:#334155}
+ section{padding:56px 0}
+ section.alt{background:#f8fafc}
+ h2{font-size:1.6rem;margin:0 0 16px;color:var(--slate)}
+ h3{font-size:1.2rem;margin:24px 0 8px;color:var(--slate)}
+ p{margin:0 0 14px}
+ .grid{display:grid;gap:16px}
+ .grid.cols3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+ .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
+ .kpi{font-size:1.75rem;font-weight:700;color:var(--slate);display:block}
+ .kpi-label{font-size:0.85rem;color:var(--muted);display:block;margin-top:4px}
+ .tag{display:inline-block;font-size:0.75rem;padding:3px 10px;border-radius:999px;margin-right:6px;background:#e2e8f0;color:#334155}
+ .tag.sim{background:#fef3c7;color:#92400e}
+ .tag.real{background:#d1fae5;color:#065f46}
+ table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.9rem}
+ th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+ th{color:var(--muted);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em}
+ .cta{display:inline-block;background:var(--slate);color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;margin-top:12px}
+ .cta:hover{background:#334155}
+ .hero-badge{display:inline-block;background:var(--teal);color:#064e3b;padding:4px 10px;border-radius:999px;font-size:0.8rem;font-weight:700;margin-bottom:12px}
+ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:0.85rem}
+ .small{font-size:0.85rem;color:var(--muted)}
+ .note{background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:14px;margin:16px 0;font-size:0.9rem}
+ @media (max-width:640px){header h1{font-size:1.5rem} nav li{min-width:90px} nav a{padding:10px 6px;font-size:0.8rem}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container">
+ <h1>P01 &#8212; Enterprise AI Workflow &amp; Multi-Channel Automation Hub</h1>
+ <p>fotros lab &#8226; AI Automation &#8226; n8n &#8226; AI Agents &#8226; Business Analysis &#8226; FastAPI &#8226; Streamlit</p>
+ </div>
+</header>
+
+<nav>
+ <ul>
+ <li><a href="#overview">Overview</a></li>
+ <li><a href="#how-it-works">How it works</a></li>
+ <li><a href="#data">Lawful data</a></li>
+ <li><a href="#results">Results &amp; evidence</a></li>
+ <li><a href="#limitations">Limitations</a></li>
+ <li><a href="#walkthrough">Walkthrough</a></li>
+ <li><a href="#downloads">Downloads</a></li>
+ </ul>
+</nav>
+
+<section id="overview">
+ <div class="container">
+ <div class="hero-badge">Bounded MVP &#8226; Portfolio case study</div>
+ <h2>Overview</h2>
+ <p>A self-contained demonstration of an enterprise AI workflow hub: simulated email/ticket/order intake &#8594; Pydantic classification + structured extraction &#8594; confidence gate with human approval below 85% &#8594; simulated CRM/webhook delivery &#8212; with idempotency keys, retries, a dead-letter queue with one-click replay, CSV/JSON audit logs, and per-stage latency/token-cost/SLA telemetry.</p>
+ <div class="grid cols3">
+ <div class="card">
+ <span class="kpi">3</span><span class="kpi-label">intake channels (email/ticket/order)</span>
+ </div>
+ <div class="card">
+ <span class="kpi">0.85</span><span class="kpi-label">confidence threshold for auto-approval</span>
+ </div>
+ <div class="card">
+ <span class="kpi">2</span><span class="kpi-label">importable n8n workflows</span>
+ </div>
+ </div>
+ <div class="note"><strong>Honest boundary:</strong> all integrations (classifier, email, CRM) are simulated in this MVP. No live customer data is used. See <a href="#limitations">Limitations</a> and <code>docs/INTEGRATIONS.md</code>.</div>
+ </div>
+</section>
+
+<section id="how-it-works">
+ <div class="container">
+ <h2>How it works</h2>
+ <p>1. <strong>Intake:</strong> a message arrives on email, ticket, or order channel; an idempotency key is checked first so duplicates return the cached run.</p>
+ <p>2. <strong>Classify + extract:</strong> a rule-based (simulated) classifier assigns a category and confidence; structured fields are extracted.</p>
+ <p>3. <strong>Confidence gate:</strong> scores &ge; 0.85 auto-approve; scores below 0.85 enter a human approval queue and are held until reviewed.</p>
+ <p>4. <strong>Delivery:</strong> approved runs are delivered to a simulated CRM webhook with retries; failures go to the dead-letter queue for one-click replay.</p>
+ <p>5. <strong>Audit + telemetry:</strong> every event is logged to immutable CSV/JSON audit logs; per-stage latency, token cost, and SLA flags are recorded.</p>
+ <img src="assets/architecture.svg" alt="P01 architecture diagram" style="width:100%;max-width:900px;height:auto;display:block;margin:24px auto;border:1px solid var(--line);border-radius:10px">
+ <p class="small">Custom SVG architecture diagram (also delivered as <code>docs/assets/architecture.svg</code>).</p>
+ </div>
+</section>
+
+<section id="data" class="alt">
+ <div class="container">
+ <h2>Lawful data</h2>
+ <p>Demonstration records are real, appropriately licensed public records &#8212; not synthetic, not live customer traffic:</p>
+ <table>
+ <thead><tr><th>Source</th><th>Records</th><th>License</th><th>Role</th></tr></thead>
+ <tbody>
+ <tr><td>CFPB Consumer Complaint Database</td><td>6</td><td>CC0</td><td>Email / ticket replay</td></tr>
+ <tr><td>UCI Online Retail (Daqing Chen)</td><td>3</td><td>CC BY 4.0</td><td>Order replay</td></tr>
+ </tbody>
+ </table>
+ <p class="small">Full provenance, attribution, and transformations: <code>Portfolio delivery/DATA_CARD.md</code> and <code>data/source_manifest.json</code>.</p>
+ </div>
+</section>
+
+<section id="results">
+ <div class="container">
+ <h2>Results &amp; evidence</h2>
+ <div class="grid cols3">
+ <div class="card">
+ <span class="kpi tag real">7/7</span><span class="kpi-label">acceptance tests passing</span>
+ </div>
+ <div class="card">
+ <span class="kpi tag sim">simulated</span><span class="kpi-label">CRM / webhook delivery</span>
+ </div>
+ <div class="card">
+ <span class="kpi tag sim">simulated</span><span class="kpi-label">rule-based classifier</span>
+ </div>
+ </div>
+ <p>Acceptance tests cover schema rejection, duplicate/idempotent handling, mandatory approval below 85%, retry/DLQ behavior, one-click replay, high-confidence auto-delivery, and telemetry recording. Run with <code>python -m pytest tests/test_p01_acceptance.py -v</code>.</p>
+ <p>Audit logs (<code>audit.jsonl</code>, <code>audit.csv</code>) and telemetry are generated at runtime under <code>Portfolio delivery/data/audit/</code>.</p>
+ </div>
+</section>
+
+<section id="limitations">
+ <div class="container">
+ <h2>Limitations</h2>
+ <ul>
+ <li>No trained model &#8212; classifier is rule-based; no accuracy claims.</li>
+ <li>No live integrations &#8212; email, ticket, order, and CRM are simulated adapters.</li>
+ <li>In-process state only &#8212; restarting the server resets runs, DLQ, and telemetry.</li>
+ <li>No authentication/authorization; single-tenant MVP.</li>
+ <li>Token cost is a simulation estimate, not a real provider bill.</li>
+ </ul>
+ <p class="small">See <code>Portfolio delivery/LIMITATIONS.md</code> and <code>docs/INTEGRATIONS.md</code>.</p>
+ </div>
+</section>
+
+<section id="walkthrough">
+ <div class="container">
+ <h2 id="walkthrough">Client walkthrough (English)</h2>
+ <p>A self-contained, nontechnical walkthrough of the problem, method, outputs, results, and limitations.</p>
+ <a href="docs/project_walkthrough.pdf" class="cta">&#9194; Open English walkthrough PDF</a>
+ <p class="small">Public site is static &#8212; it does not run Python, Streamlit, or a live API. Native downloads are available in the repository.</p>
+ </div>
+</section>
+
+<section id="downloads">
+ <div class="container">
+ <h2>Downloads &amp; access</h2>
+ <div class="grid cols3">
+ <div class="card">
+ <h3>Source &amp; tests</h3>
+ <p class="small">FastAPI backend, Streamlit Control Tower, acceptance tests.</p>
+ <a href="https://github.com/fotroslab" class="cta" style="font-size:0.85rem;padding:8px 16px">GitHub: fotroslab</a>
+ </div>
+ <div class="card">
+ <h3>n8n workflows</h3>
+ <p class="small">Directly importable JSON: <code>email_intake_to_crm.json</code>, <code>order_processing.json</code>.</p>
+ <a href="n8n_workflows/" class="cta" style="font-size:0.85rem;padding:8px 16px">Browse workflows</a>
+ </div>
+ <div class="card">
+ <h3>Walkthrough</h3>
+ <p class="small">English public walkthrough PDF.</p>
+ <a href="docs/project_walkthrough.pdf" class="cta" style="font-size:0.85rem;padding:8px 16px">Download PDF</a>
+ </div>
+ </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+ <strong>fotros lab</strong> &#8226; https://github.com/fotroslab &#8226; Public portfolio case study &#8212; English only. Private owner material (Persian walkthrough, marketplace packages, guides) is kept separate under <code>Client handoff/</code> and is not part of this public site.
+ </div>
+</footer>
+
+</body>
+</html>
